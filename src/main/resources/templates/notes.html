@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | StudyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page" data-page="notes">
+<aside class="sidebar">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">SF</span><span>StudyFlow</span></a>
+    <nav class="side-nav">
+        <a th:href="@{/dashboard}" data-nav="dashboard">Dashboard</a>
+        <a th:href="@{/homework}" data-nav="homework">Homework</a>
+        <a th:href="@{/schedule}" data-nav="schedule">Schedule</a>
+        <a th:href="@{/notes}" data-nav="notes">Notes</a>
+        <a th:href="@{/gpa}" data-nav="gpa">GPA</a>
+        <a th:href="@{/timer}" data-nav="timer">Timer</a>
+        <a th:href="@{/statistics}" data-nav="statistics">Statistics</a>
+        <a th:href="@{/ai}" data-nav="ai">AI Tutor</a>
+        <a th:href="@{/profile}" data-nav="profile">Settings</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="btn btn-ghost full-width" type="submit">Logout</button>
+    </form>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="page-label">Notes</p>
+            <h1>Subject notes</h1>
+        </div>
+    </header>
+
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+    <section class="content-grid">
+        <article class="panel">
+            <h2>New note</h2>
+            <form th:action="@{/notes/add}" th:object="${noteRequest}" method="post" class="stack-form compact">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <label>Title <input type="text" th:field="*{title}" placeholder="World War I causes" required></label>
+                <label>Subject <input type="text" th:field="*{subject}" placeholder="History"></label>
+                <label>Content <textarea th:field="*{content}" rows="10" placeholder="Write clear, searchable notes..." required></textarea></label>
+                <button class="btn btn-primary" type="submit">Save note</button>
+            </form>
+        </article>
+        <article class="panel span-2">
+            <div class="panel-header">
+                <h2>Your notes</h2>
+                <span th:text="${#lists.size(notes)} + ' notes'">0 notes</span>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(notes)}">No notes yet.</div>
+            <div class="note-editor" th:each="note : ${notes}">
+                <form th:action="@{/notes/update}" method="post" class="stack-form compact">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="id" th:value="${note.id}">
+                    <div class="form-row">
+                        <label>Title <input type="text" name="title" th:value="${note.title}" required></label>
+                        <label>Subject <input type="text" name="subject" th:value="${note.subject}"></label>
+                    </div>
+                    <label>Content <textarea name="content" rows="6" th:text="${note.content}" required></textarea></label>
+                    <small th:text="'Updated ' + ${#temporals.format(note.updatedAt, 'MMM d, yyyy h:mm a')}">Updated today</small>
+                    <button class="btn btn-secondary" type="submit">Update note</button>
+                </form>
+                <form th:action="@{/notes/delete}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="id" th:value="${note.id}">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

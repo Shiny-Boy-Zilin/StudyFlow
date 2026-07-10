@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page" data-page="dashboard">
+<aside class="sidebar">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">SF</span><span>StudyFlow</span></a>
+    <nav class="side-nav">
+        <a th:href="@{/dashboard}" data-nav="dashboard">Dashboard</a>
+        <a th:href="@{/homework}" data-nav="homework">Homework</a>
+        <a th:href="@{/schedule}" data-nav="schedule">Schedule</a>
+        <a th:href="@{/notes}" data-nav="notes">Notes</a>
+        <a th:href="@{/gpa}" data-nav="gpa">GPA</a>
+        <a th:href="@{/timer}" data-nav="timer">Timer</a>
+        <a th:href="@{/statistics}" data-nav="statistics">Statistics</a>
+        <a th:href="@{/ai}" data-nav="ai">AI Tutor</a>
+        <a th:href="@{/profile}" data-nav="profile">Settings</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="btn btn-ghost full-width" type="submit">Logout</button>
+    </form>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="page-label">Dashboard</p>
+            <h1 th:text="'Good to see you, ' + ${user.username}">Good to see you</h1>
+        </div>
+        <a class="profile-chip" th:href="@{/profile}" th:text="${user.email}">student@example.com</a>
+    </header>
+
+    <section class="metric-grid">
+        <article class="metric-card">
+            <span>Homework</span>
+            <strong th:text="${homeworkCompleted} + '/' + ${homeworkTotal}">0/0</strong>
+            <small th:text="${homeworkOverdue} + ' overdue'">0 overdue</small>
+        </article>
+        <article class="metric-card">
+            <span>GPA</span>
+            <strong th:text="${gpa}">0.0</strong>
+            <small>Current weighted summary</small>
+        </article>
+        <article class="metric-card">
+            <span>Recent study</span>
+            <strong th:text="${#lists.size(recentSessions)}">0</strong>
+            <small>Saved sessions</small>
+        </article>
+        <article class="metric-card">
+            <span>Notes</span>
+            <strong th:text="${#lists.size(notes)}">0</strong>
+            <small>Recently edited</small>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel span-2">
+            <div class="panel-header">
+                <h2>Homework queue</h2>
+                <a th:href="@{/homework}">Manage</a>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(homeworkItems)}">No homework yet. Add your first assignment.</div>
+            <div class="task-list" th:each="item : ${homeworkItems}">
+                <div>
+                    <strong th:text="${item.title}">Essay draft</strong>
+                    <span th:text="${item.subject}">English</span>
+                </div>
+                <span class="status-pill" th:classappend="${item.completed} ? ' done' : ' open'" th:text="${item.completed} ? 'Done' : ${item.priority}">Open</span>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <h2>Schedule</h2>
+                <a th:href="@{/schedule}">Open</a>
+            </div>
+            <div class="timeline-list" th:each="event : ${scheduleEvents}">
+                <span th:text="${#temporals.format(event.eventDate, 'MMM d')}">Jan 8</span>
+                <div>
+                    <strong th:text="${event.title}">Club meeting</strong>
+                    <small th:text="${#temporals.format(event.startTime, 'h:mm a')}">3:30 PM</small>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(scheduleEvents)}">No upcoming events.</div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <h2>Recent notes</h2>
+                <a th:href="@{/notes}">Write</a>
+            </div>
+            <div class="note-preview" th:each="note : ${notes}">
+                <strong th:text="${note.title}">Biology review</strong>
+                <p th:text="${#strings.abbreviate(note.content, 90)}">Key terms...</p>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(notes)}">No notes yet.</div>
+        </article>
+
+        <article class="panel accent-panel span-2">
+            <div>
+                <h2>Ask AI Tutor</h2>
+                <p>Get a step-by-step explanation or a study hint, then keep the conversation history attached to your account.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/ai}">Open AI Tutor</a>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

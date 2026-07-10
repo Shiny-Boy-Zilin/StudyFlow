@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Student Productivity Platform</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="public-page">
+<header class="public-nav">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">SF</span>
+        <span>StudyFlow</span>
+    </a>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#stats">Stats</a>
+        <a th:href="@{/login}">Login</a>
+        <a class="btn btn-primary" th:href="@{/register}">Start free</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero-section">
+        <div class="hero-copy">
+            <h1>StudyFlow</h1>
+            <p>Organize assignments, study sessions, class notes, schedules, GPA goals, and AI-powered help in one focused workspace built for high school students.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-large" th:href="@{/register}">Create your workspace</a>
+                <a class="btn btn-ghost btn-large" th:href="@{/login}">Sign in</a>
+            </div>
+        </div>
+        <div class="hero-product" aria-label="StudyFlow dashboard preview">
+            <div class="preview-sidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="preview-main">
+                <div class="preview-top"></div>
+                <div class="preview-grid">
+                    <div class="preview-card tall"></div>
+                    <div class="preview-card"></div>
+                    <div class="preview-card accent"></div>
+                    <div class="preview-card wide"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="feature-band">
+        <div class="section-heading">
+            <h2>Everything students check daily</h2>
+            <p>Built around the real school workflow: what is due, what is next, what to study, and how progress is changing.</p>
+        </div>
+        <div class="feature-grid">
+            <article>
+                <span class="icon-dot teal"></span>
+                <h3>Homework and schedules</h3>
+                <p>Track due dates, priorities, completion status, after-school events, study blocks, and locations.</p>
+            </article>
+            <article>
+                <span class="icon-dot blue"></span>
+                <h3>Notes and GPA</h3>
+                <p>Keep searchable subject notes and calculate weighted or unweighted GPA with course credits.</p>
+            </article>
+            <article>
+                <span class="icon-dot amber"></span>
+                <h3>Timer and statistics</h3>
+                <p>Save focused study sessions and review subject breakdowns, weekly effort, completion rates, and GPA summary.</p>
+            </article>
+            <article>
+                <span class="icon-dot red"></span>
+                <h3>AI Tutor</h3>
+                <p>Ask study questions and keep a history of learning conversations. If no API key is set, StudyFlow fails safely.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="stats" class="proof-band">
+        <div>
+            <h2>A complete Spring Boot portfolio project</h2>
+            <p>StudyFlow uses Java 21, Spring Boot 3, Spring Security, Spring Data JPA, Thymeleaf, MySQL, Chart.js, and an optional OpenAI integration.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/register}">Build better habits</a>
+    </section>
+</main>
+<footer class="public-footer">
+    <p>Made by Zilin Peng</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework | StudyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page" data-page="homework">
+<aside class="sidebar">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">SF</span><span>StudyFlow</span></a>
+    <nav class="side-nav">
+        <a th:href="@{/dashboard}" data-nav="dashboard">Dashboard</a>
+        <a th:href="@{/homework}" data-nav="homework">Homework</a>
+        <a th:href="@{/schedule}" data-nav="schedule">Schedule</a>
+        <a th:href="@{/notes}" data-nav="notes">Notes</a>
+        <a th:href="@{/gpa}" data-nav="gpa">GPA</a>
+        <a th:href="@{/timer}" data-nav="timer">Timer</a>
+        <a th:href="@{/statistics}" data-nav="statistics">Statistics</a>
+        <a th:href="@{/ai}" data-nav="ai">AI Tutor</a>
+        <a th:href="@{/profile}" data-nav="profile">Settings</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="btn btn-ghost full-width" type="submit">Logout</button>
+    </form>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="page-label">Homework</p>
+            <h1>Assignment manager</h1>
+        </div>
+    </header>
+
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+    <section class="content-grid">
+        <article class="panel">
+            <h2>Add homework</h2>
+            <form th:action="@{/homework/add}" th:object="${homeworkRequest}" method="post" class="stack-form compact">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <label>Title <input type="text" th:field="*{title}" placeholder="Chapter 8 problem set" required></label>
+                <label>Subject <input type="text" th:field="*{subject}" placeholder="Algebra II" required></label>
+                <label>Due date <input type="date" th:field="*{dueDate}"></label>
+                <label>Priority
+                    <select th:field="*{priority}">
+                        <option th:each="priority : ${priorities}" th:value="${priority}" th:text="${priority}">MEDIUM</option>
+                    </select>
+                </label>
+                <label>Description <textarea th:field="*{description}" rows="4" placeholder="Rubric, links, details"></textarea></label>
+                <button class="btn btn-primary" type="submit">Add homework</button>
+            </form>
+        </article>
+
+        <article class="panel span-2">
+            <div class="panel-header">
+                <h2>Your assignments</h2>
+                <span th:text="${#lists.size(homeworkItems)} + ' items'">0 items</span>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(homeworkItems)}">No homework yet.</div>
+
+            <div class="editable-list" th:each="item : ${homeworkItems}">
+                <form th:action="@{/homework/update}" method="post" class="edit-card">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="id" th:value="${item.id}">
+                    <label class="check-row">
+                        <input type="checkbox" name="completed" value="true" th:checked="${item.completed}">
+                        <span>Complete</span>
+                    </label>
+                    <input type="text" name="title" th:value="${item.title}" required>
+                    <input type="text" name="subject" th:value="${item.subject}" required>
+                    <input type="date" name="dueDate" th:value="${item.dueDate}">
+                    <select name="priority">
+                        <option th:each="priority : ${priorities}" th:value="${priority}" th:text="${priority}" th:selected="${priority == item.priority}">MEDIUM</option>
+                    </select>
+                    <textarea name="description" rows="2" th:text="${item.description}"></textarea>
+                    <button class="btn btn-secondary" type="submit">Update</button>
+                </form>
+                <form th:action="@{/homework/delete}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="id" th:value="${item.id}">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

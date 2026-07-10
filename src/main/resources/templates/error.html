@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | StudyFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-panel">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark">SF</span>
+            <span>StudyFlow</span>
+        </a>
+        <h1>Something went wrong</h1>
+        <p>StudyFlow could not finish that request. Return to your dashboard and try again.</p>
+        <a class="btn btn-primary" th:href="@{/dashboard}">Back to dashboard</a>
+    </section>
+    <aside class="auth-aside">
+        <h2>Keep moving.</h2>
+        <p>The app logged the server error so it can be fixed.</p>
+    </aside>
+</main>
+</body>
+</html>
